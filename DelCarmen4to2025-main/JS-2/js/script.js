@@ -1,48 +1,42 @@
-//Variables
-// let nombre = "Arbok";
-// let nivel = 35;
-// let tipo = ["veneno", "siniestro"];
-// let foto = "https://assets.pokemon.com/assets/cms2/img/pokedex/full/024.png";
-// let hp = 80;
-// let hp_total = 80;
-// let evolución = false;
-//Objetos
-// const pokemon = {};
-// const pokemon2 = {};
-//Arrays
-let seguir_cargando = false;
-const pokemones = [];
-const pokemon = {
-  nombre: "",
-  nivel: 0,
-  tipo: [],
-  foto: "",
-  hp: 0,
-  hp_total: 0,
-  evolución: false,
-};
-//Captura
-do {
-  //Carga de pokemones
-  pokemon.nombre = prompt("Ingrese el nombre del Pokémon:");
-  pokemon.nivel = Number(prompt("Ingrese el nivel del Pokémon:"));
+let pokemones = [
+  { nombre: "Pikachu", tipo: "Eléctrico", nivel: 12, hp: 35 },
+  { nombre: "Charmander", tipo: "Fuego", nivel: 10, hp: 39 },
+  { nombre: "Squirtle", tipo: "Agua", nivel: 9, hp: 44 }
+];
 
-  //guardamos los datos en el array de
-  pokemones.push(pokemon);
-  let terminar = prompt("¿Desea cargar otro Pokémon? (si/no)");
-  //reiniciamos el chekeo de la variable para seguir o no cargando datos
-  seguir_cargando = false;
-  if (terminar === "si") {
-    seguir_cargando = true;
-  }
-} while (seguir_cargando === true);
-
-//Mostrar datos cargados en array
-console.log(pokemones);
-for (let i = 0; i < pokemones.length; i++) {
-  console.log(
-    "Nombre: " + pokemones[i].nombre + ", Nivel: " + pokemones[i].nivel
-  );
+function mostrarPokemones() {
+  console.table(pokemones);
+  console.log("Nombres:", pokemones.map(p => p.nombre));
 }
-//Mostrar datos cargados en array en formato mas amigable
-// console.log("Nombre: " + pokemon.nombre + ", Nivel: " + pokemon.nivel);
+
+function cargarPokemon() {
+  let nombre = prompt("Nombre:");
+  let tipo = prompt("Tipo:");
+  let nivel = parseInt(prompt("Nivel:"), 10);
+  let hp = parseInt(prompt("HP:"), 10);
+  pokemones.push({ nombre, tipo, nivel, hp });
+}
+
+function restarHP() {
+  let nombre = prompt("¿A qué Pokémon le restamos HP?");
+  let poke = pokemones.find(p => p.nombre.toLowerCase() === nombre.toLowerCase());
+  if (poke) {
+    let resta = parseInt(prompt("¿Cuántos HP restar?"), 10);
+    poke.hp -= resta;
+    if (poke.hp < 0) poke.hp = 0;
+  } else {
+    console.log("No se encontró ese Pokémon.");
+  }
+}
+
+function menu() {
+  let opcion;
+  do {
+    opcion = prompt("1. Mostrar\n2. Cargar\n3. Restar HP\n4. Salir");
+    if (opcion === "1") mostrarPokemones();
+    if (opcion === "2") cargarPokemon();
+    if (opcion === "3") restarHP();
+  } while (opcion !== "4");
+}
+
+menu();
