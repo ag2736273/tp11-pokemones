@@ -1,8 +1,12 @@
 let pokemones = [
   { nombre: "Pikachu", tipo: "Eléctrico", nivel: 12, hp: 35 },
   { nombre: "Charmander", tipo: "Fuego", nivel: 10, hp: 39 },
-  { nombre: "Squirtle", tipo: "Agua", nivel: 9, hp: 44 }
+  { nombre: "Squirtle", tipo: "Agua", nivel: 9, hp: 44 },
+  // Aquí los dos nuevos pokemones
+  { nombre: "Bulbasaur", tipo: "Planta", nivel: 7, hp: 45 },
+  { nombre: "Eevee", tipo: "Normal", nivel: 5, hp: 50 }
 ];
+
 
 function mostrarPokemones() {
   console.table(pokemones);
